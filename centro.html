@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartPet QR</title>
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--tx:#1E293B;--mu:#64748b;--p:#0EA5E9;--ps:#E0F2FE;--ok:#10B981;--oks:#D1FAE5;--al:#EF4444;--als:#FEE2E2;--bd:#e2e8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--mu:#94a3b8;--ps:#0c4a6e;--oks:#064e3b;--als:#7f1d1d;--bd:#334155}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--mu:#94a3b8;--ps:#0c4a6e;--oks:#064e3b;--als:#7f1d1d;--bd:#334155}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--ps);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:20px;color:var(--p)}main{max-width:1100px;margin:auto;padding:14px}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn.p{background:var(--p);color:#fff;border-color:var(--p)}.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.btn.al{background:var(--al);color:#fff;border-color:var(--al)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--p)}.stat span{font-size:12px;color:var(--mu)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bar input,.bar select,.f input,.f select,.f textarea{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px;width:100%}.bar input{flex:1 1 220px;width:auto}.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.card.lost{border-color:var(--al)}
+.ph{height:130px;background:var(--ps);display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}.ph img,.ph svg,.pf svg{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;left:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--oks);color:var(--ok)}.lost .tag,.tag.l{background:var(--als);color:var(--al)}
+.cb{padding:12px;flex:1}.cb h3{margin:0}.m{color:var(--mu);font-size:13px}.chip{display:inline-block;font-size:12px;background:var(--ps);border-radius:99px;padding:2px 8px;margin:4px 4px 0 0}.chip.w{background:var(--als);color:var(--al)}
+.ca{display:flex;gap:6px;padding:0 12px 12px}.ca .btn{flex:1;font-size:13px;padding:7px 4px}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:50;overflow:auto;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.box{background:var(--card);max-width:640px;margin:auto;border-radius:16px;padding:16px;position:relative}
+.top{display:flex;gap:12px;align-items:flex-start}.pf{width:96px;height:96px;border-radius:14px;border:3px solid var(--p);background:var(--ps);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;flex:none}.pf img{width:100%;height:100%;object-fit:cover}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f label{font-size:12px;color:var(--mu);display:block}.f .w{grid-column:1/-1}
+.al{background:var(--als);color:var(--al);border-radius:10px;padding:10px;margin:10px 0;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}iframe,#gmap{width:100%;height:240px;border:0;border-radius:12px}
+.sc{font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd)}a{color:var(--p)}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:99;display:none}
+.ro [data-a="new"],.ro [data-a="edit"],.ro [data-a="rst"],.ro [data-a="del"],.ro [data-a="html"]{display:none}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:20px}
+</style></head><body class="ro">
+<header><div><h1>🐾 SmartPet QR</h1><div class="m">Centro de Búsqueda de Mascotas</div></div>
+<div class="row" style="margin:0"><a class="btn" style="text-decoration:none" href="./">← Sitio SmartPet ID</a><a class="btn p" style="text-decoration:none" href="mailto:SmartpetATENCION1818@gmail.com">✉ Reportar / pedir ayuda</a></div></header>
+<main>
+<div id="ban"></div><div class="stats"><div class="stat"><b id="s1">0</b><span>Registradas</span></div><div class="stat"><b id="s2" style="color:var(--al)">0</b><span>En búsqueda</span></div><div class="stat"><b id="s3" style="color:var(--ok)">0</b><span>Escaneos 24 h</span></div></div>
+<div class="bar"><input id="q" type="search" placeholder="Buscar nombre, ID, raza, color, sector…">
+<select id="st"><option value="">Todas</option><option value="1">Extraviadas</option><option value="0">En casa</option></select>
+<select id="sp"><option value="">Todas las especies</option><option>Perro</option><option>Gato</option><option>Otro</option></select>
+<button class="btn p" data-a="new">+ Nueva</button></div>
+<div id="grid" class="grid"></div>
+<div class="row"><button class="btn" data-a="exp">Exportar respaldo JSON</button><button class="btn" data-a="rst">Restaurar biblioteca inicial</button><button class="btn p" data-a="html">Descargar página actualizada</button></div>
+</main>
+<footer><a href="./">Volver al sitio SmartPet ID</a> · Atención: <a href="mailto:SmartpetATENCION1818@gmail.com">SmartpetATENCION1818@gmail.com</a></footer>
+<div id="modal"></div><div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="application/json" id="seed">[]</script>
+<script>
+const GOOGLE_MAPS_API_KEY="TU_API_KEY_AQUI";
+const KEY="smartpet.v1",$=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON={Perro:"🐶",Gato:"🐱",Otro:"🐾"};
+const ROWS=[
+["Luna","Perro","Labrador","Hembra","4 años","Dorado","Providencia",0,"Alérgica al pollo",-33.4263,-70.611],
+["Thor","Perro","Pastor alemán","Macho","6 años","Negro y fuego","Ñuñoa",1,"Requiere medicación",-33.4569,-70.5975],
+["Michi","Gato","Mestizo","Macho","3 años","Atigrado gris","Santiago Centro",0,"",-33.4489,-70.6693],
+["Canela","Perro","Beagle","Hembra","2 años","Tricolor","La Reina",1,"",-33.4410,-70.5400],
+["Simba","Gato","Persa","Macho","5 años","Naranja","Las Condes",0,"Enfermedad renal crónica",-33.4083,-70.5675],
+["Rocky","Perro","Bulldog francés","Macho","3 años","Atigrado","Maipú",0,"Alérgico a gramíneas",-33.5100,-70.7570],
+["Nala","Gato","Siamés","Hembra","1 año","Crema y café","Vitacura",1,"",-33.3880,-70.5700],
+["Toby","Perro","Mestizo","Macho","8 años","Café","La Florida",0,"Requiere medicación",-33.5220,-70.5990],
+["Mía","Gato","Mestizo","Hembra","2 años","Negra","Recoleta",0,"",-33.4060,-70.6450],
+["Max","Perro","Golden Retriever","Macho","5 años","Dorado claro","Peñalolén",1,"Displasia de cadera",-33.4860,-70.5380],
+["Kira","Perro","Husky siberiano","Hembra","3 años","Gris y blanco","Providencia",0,"",-33.4300,-70.6200],
+["Pelusa","Gato","Angora","Hembra","7 años","Blanca","Ñuñoa",0,"Alérgica a pulgas",-33.4640,-70.5900],
+["Bruno","Perro","Schnauzer","Macho","9 años","Sal y pimienta","San Miguel",1,"Requiere medicación",-33.4970,-70.6500],
+["Coco","Otro","Conejo enano","Macho","1 año","Café","Macul",0,"",-33.4900,-70.5700],
+["Frida","Perro","Pug","Hembra","4 años","Beige","Independencia",0,"Problemas respiratorios",-33.4170,-70.6600],
+["Oliver","Gato","Maine Coon","Macho","2 años","Atigrado marrón","Lo Barnechea",1,"",-33.3500,-70.5200]];
+const seed=()=>ROWS.map((r,i)=>({id:"SP-2026-"+String(i+1).padStart(3,"0"),name:r[0],sp:r[1],breed:r[2],sex:r[3],age:r[4],wt:"",color:r[5],marks:"",sector:r[6],lost:!!r[7],msg:r[7]?"Se perdió cerca de su casa. Por favor contáctenos.":"",reward:r[7]&&i%2?"$50.000":"",vac:i%5==3?"Pendientes":"Al día",ster:i%3?"Sí":"No",allergy:/Alérg/.test(r[8])?r[8]:"Ninguna conocida",chronic:/crónica|Displasia|respirat/.test(r[8])?r[8]:"",meds:/medicación/.test(r[8])?"Medicación diaria":"",diet:"",vet:"Clínica Veterinaria "+r[6],owner:"Tutor de "+r[0],phone:"+56 9 5555 "+String(1000+i*37),email:"tutor"+(i+1)+"@correo.cl",hidePhone:!r[7]&&i%2==0,photo:"",scans:[{lat:r[9],lng:r[10],acc:25,t:Date.now()-(i+1)*7*36e5}]}));
+let pets;try{pets=JSON.parse($("#seed").textContent)}catch{}
+if(!Array.isArray(pets)||!pets.length)pets=seed();
+let canWrite=/[?&]admin/.test(location.search),found=null;
+if(canWrite)try{const l=JSON.parse(localStorage.getItem("smartpet.admin"));if(Array.isArray(l)&&l.length)pets=l}catch{}
+const save=()=>{if(canWrite)try{localStorage.setItem("smartpet.admin",JSON.stringify(pets))}catch{}};
+const link=id=>location.href.split("#")[0].split("?")[0]+"#"+id;
+const fmt=t=>new Date(t).toLocaleString("es-CL");
+const mapLink=s=>`https://www.google.com/maps?q=${s.lat},${s.lng}`;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)};
+const flag=v=>v&&!/^(ninguna|no|-)/i.test(v);
+const FUR=[[/negro/i,"#3b3b42"],[/blanc|sal y/i,"#f1f1ee"],[/gris/i,"#9aa3ad"],[/dorad/i,"#E0B050"],[/naranj/i,"#E8913A"],[/crema/i,"#E9D5B0"],[/caf|marr|beige/i,"#9a6b45"],[/atigrado/i,"#a08a70"],[/tricolor/i,"#c9915a"]];
+const art=p=>{const f=(FUR.find(([r])=>r.test(p.color||""))||[0,"#c8a27a"])[1],d="#2b2b33",g=p.sp=="Gato",o=p.sp=="Otro";
+ const ears=g?`<path d="M22 44 28 10 48 28Z M78 44 72 10 52 28Z" fill="${f}" stroke="${d}" stroke-opacity=".3"/><path d="M29 36 31 20 40 29Z M71 36 69 20 60 29Z" fill="#f9a8b8"/>`:o?`<ellipse cx="38" cy="24" rx="8" ry="22" fill="${f}" stroke="${d}" stroke-opacity=".3"/><ellipse cx="62" cy="24" rx="8" ry="22" fill="${f}" stroke="${d}" stroke-opacity=".3"/>`:`<ellipse cx="21" cy="48" rx="11" ry="21" fill="${f}" stroke="${d}" stroke-opacity=".4" transform="rotate(18 21 48)"/><ellipse cx="79" cy="48" rx="11" ry="21" fill="${f}" stroke="${d}" stroke-opacity=".4" transform="rotate(-18 79 48)"/>`;
+ const face=`<circle cx="50" cy="60" r="30" fill="${f}" stroke="${d}" stroke-opacity=".3"/><ellipse cx="50" cy="70" rx="15" ry="11" fill="#fff" opacity=".5"/><circle cx="39" cy="55" r="4.5" fill="${d}"/><circle cx="61" cy="55" r="4.5" fill="${d}"/><circle cx="40.5" cy="53.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="53.5" r="1.5" fill="#fff"/><ellipse cx="50" cy="65" rx="${g?3:5}" ry="3.5" fill="${g?"#f08ca0":d}"/><path d="M50 68.5V73M44 74q6 5 12 0" stroke="${d}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ const ext=g?`<path d="M30 64 14 61M30 68 14 70M70 64 86 61M70 68 86 70" stroke="${d}" stroke-opacity=".5" stroke-width="1.2"/>`:o?"":`<path d="M46 74q4 12 8 0Z" fill="#f08ca0"/>`;
+ return`<svg viewBox="0 0 100 100" role="img" aria-label="${esc(p.name)}"><rect width="100" height="100" fill="#7dd3fc" opacity=".3"/>${ears}${face}${ext}</svg>`};
+const avatar=p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}">`:art(p);
+const chips=p=>(flag(p.allergy)?`<span class="chip w">Alérgico</span>`:"")+(flag(p.meds)?`<span class="chip w">Requiere medicación</span>`:"")+(flag(p.chronic)?`<span class="chip w">Crónico</span>`:"");
+
+function render(){
+ const q=$("#q").value.toLowerCase(),st=$("#st").value,sp=$("#sp").value;
+ const list=pets.filter(p=>(!st||(+p.lost)==st)&&(!sp||p.sp==sp)&&[p.name,p.id,p.sp,p.breed,p.color,p.marks,p.sector].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.lost-a.lost);
+ $("#ban").innerHTML=pets.some(p=>p.lost)?`<div class="al">🚨 ${pets.filter(p=>p.lost).length} mascotas en búsqueda activa. Ayúdanos a encontrarlas.</div>`:"";
+ $("#s1").textContent=pets.length;$("#s2").textContent=pets.filter(p=>p.lost).length;
+ $("#s3").textContent=pets.reduce((n,p)=>n+p.scans.filter(s=>Date.now()-s.t<864e5).length,0);
+ $("#grid").innerHTML=list.map(p=>{const s=p.scans[0];return`<div class="card ${p.lost?"lost":""}"><div class="ph">${avatar(p)}<span class="tag">${p.lost?"Extraviada":"En casa"}</span></div><div class="cb"><h3>${esc(p.name)}</h3><div class="m">${esc(p.breed)} · ${esc(p.sex)} · ${esc(p.id)}</div>${chips(p)}<div class="m" style="margin-top:6px">📍 ${s?esc(p.sector)+" · "+fmt(s.t):"Sin escaneos"}</div></div><div class="ca"><button class="btn p" data-a="view" data-id="${p.id}">Ver Perfil / QR</button><button class="btn" data-a="edit" data-id="${p.id}">Editar Ficha</button></div></div>`}).join("")||`<p class="m">No hay resultados.</p>`;
+}
+const close=()=>{found=null;$("#modal").innerHTML="";if(location.hash)history.replaceState(null,"",location.href.split("#")[0])};
+const ovl=h=>{$("#modal").innerHTML=`<div class="ov"><div class="box">${h}</div></div>`};
+
+function view(id){
+ const p=pets.find(x=>x.id==id);if(!p)return;
+ ovl(`<div class="top"><div class="pf">${avatar(p)}</div><div><h2 style="margin:0">${esc(p.name)}</h2><div class="m">${esc(p.id)} · ${esc(p.breed)}</div><span class="chip ${p.lost?"w":""}">${p.lost?"Extraviada":"En casa (Segura)"}</span></div></div>
+ <div class="row" style="align-items:center"><div id="qr"></div><div style="flex:1;min-width:180px"><div class="m" style="word-break:break-all">${esc(link(p.id))}</div>
+ <div class="row"><button class="btn" data-a="copy" data-id="${p.id}">Copiar enlace</button><button class="btn p" data-a="dl" data-id="${p.id}">Descargar QR PNG</button><button class="btn ok" data-a="sim" data-id="${p.id}">Simular escaneo</button></div></div></div>
+ <div class="m">${esc(p.sp)} · ${esc(p.sex)} · ${esc(p.age)} · ${esc(p.color)}<br>Vacunas: ${esc(p.vac)} · Esterilizada/o: ${esc(p.ster)}<br>Alergias: ${esc(p.allergy||"—")} · Crónicas: ${esc(p.chronic||"—")}<br>Medicación: ${esc(p.meds||"—")} · Vet: ${esc(p.vet||"—")}</div>
+ <div class="row"><button class="btn" data-a="edit" data-id="${p.id}">Editar</button><button class="btn" data-a="x">Cerrar</button></div>`);
+ new QRCode($("#qr"),{text:link(p.id),width:150,height:150});
+}
+
+const FIELDS=[["name","Nombre"],["sp","Especie","s",["Perro","Gato","Otro"]],["breed","Raza"],["sex","Sexo","s",["Hembra","Macho"]],["age","Edad"],["wt","Peso aprox."],["color","Color"],["marks","Señas particulares"],["sector","Comuna / sector"],["vac","Vacunas","s",["Al día","Pendientes"]],["ster","Esterilizada/o","s",["Sí","No"]],["allergy","Alergias"],["chronic","Enfermedades crónicas"],["meds","Medicación actual"],["diet","Dieta especial"],["vet","Clínica / veterinario"],["owner","Tutor"],["phone","Teléfono"],["email","Correo"],["msg","Mensaje urgente (si está extraviada)","w"],["reward","Recompensa opcional"]];
+let tmpPhoto="";
+function edit(id){
+ const p=pets.find(x=>x.id==id)||{sp:"Perro",sex:"Hembra",vac:"Al día",ster:"Sí",scans:[]};tmpPhoto=p.photo||"";
+ ovl(`<div class="top"><div class="pf" id="pv">${avatar(p)}</div><div style="flex:1" class="f"><div class="w"><label>Subir foto</label><input type="file" id="file" accept="image/*"></div><div class="w"><label>o pegar URL</label><input id="url" placeholder="https://…" value="${p.photo&&!p.photo.startsWith("data:")?esc(p.photo):""}"></div></div></div>
+ <div class="f" style="margin-top:10px">${FIELDS.map(([k,l,t,o])=>`<div class="${t=="w"?"w":""}"><label>${l}</label>${t=="s"?`<select id="f_${k}">${o.map(x=>`<option ${p[k]==x?"selected":""}>${x}</option>`).join("")}</select>`:`<input id="f_${k}" value="${esc(p[k])}">`}</div>`).join("")}
+ <div class="w"><label><input type="checkbox" id="f_lost" ${p.lost?"checked":""} style="width:auto"> Extraviada (alerta activa)</label></div>
+ <div class="w"><label><input type="checkbox" id="f_hide" ${p.hidePhone?"checked":""} style="width:auto"> Ocultar teléfono mientras esté en casa</label></div></div>
+ <div class="row"><button class="btn p" data-a="save" data-id="${p.id||""}">Guardar</button>${p.id?`<button class="btn al" data-a="del" data-id="${p.id}">Eliminar</button>`:""}<button class="btn" data-a="x">Cancelar</button></div>`);
+ $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);tmpPhoto=c.toDataURL("image/jpeg",.8);$("#pv").innerHTML=`<img src="${tmpPhoto}">`};im.src=r.result};r.readAsDataURL(f)};
+ $("#url").oninput=e=>{if(e.target.value){tmpPhoto=e.target.value;$("#pv").innerHTML=`<img src="${esc(tmpPhoto)}">`}};
+}
+function saveForm(id){
+ const o={};FIELDS.forEach(([k])=>o[k]=$("#f_"+k).value.trim());
+ if(!o.name){toast("Falta el nombre");return}
+ o.lost=$("#f_lost").checked;o.hidePhone=$("#f_hide").checked;o.photo=tmpPhoto;
+ if(id){Object.assign(pets.find(x=>x.id==id),o)}
+ else{const n=Math.max(0,...pets.map(p=>+p.id.slice(-3)))+1;pets.unshift({...o,id:"SP-2026-"+String(n).padStart(3,"0"),scans:[]})}
+ save();render();close();toast("Ficha guardada");
+}
+
+/* Vista pública + consentimiento + ubicación */
+function showMap(s){
+ if(GOOGLE_MAPS_API_KEY&&GOOGLE_MAPS_API_KEY!=="TU_API_KEY_AQUI"){
+  window.__im=()=>{const m=new google.maps.Map($("#gmap"),{center:s,zoom:16});new google.maps.Marker({position:s,map:m})};
+  if(window.google&&google.maps)window.__im();else{const sc=document.createElement("script");sc.src=`https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&callback=__im`;document.head.appendChild(sc)}
+  return`<div id="gmap"></div>`}
+ return`<iframe loading="lazy" src="https://maps.google.com/maps?q=${s.lat},${s.lng}&z=16&output=embed"></iframe>`;
+}
+function pub(id){
+ const p=pets.find(x=>x.id==id);if(!p)return;
+ const s=p.scans[0],showPh=p.lost||!p.hidePhone,ph=(p.phone||"").replace(/\D/g,"");
+ ovl(`<div class="top"><div class="pf">${avatar(p)}</div><div><h2 style="margin:0">${esc(p.name)}</h2><div class="m">${esc(p.breed)} · ${esc(p.sex)} · ${esc(p.age)}</div><span class="chip ${p.lost?"w":""}">${p.lost?"Extraviada":"En casa (Segura)"}</span></div></div>
+ ${p.lost?`<div class="al">🚨 ${esc(p.msg||"Esta mascota está extraviada.")}${p.reward?" Recompensa: "+esc(p.reward):""}</div>`:""}
+ <div>${chips(p)}</div><div class="m">Alergias: ${esc(p.allergy||"—")} · Medicación: ${esc(p.meds||"—")}<br>Vet: ${esc(p.vet||"—")}</div>
+ <h3>Contacto del tutor</h3><div>${esc(p.owner)}${showPh?`<br>📞 ${esc(p.phone)}`:`<br><span class="m">Teléfono oculto mientras la mascota está en casa.</span>`}<br>✉ ${esc(p.email)}</div>
+ <div class="row">${showPh&&ph?`<a class="btn ok" style="text-decoration:none" href="https://wa.me/${ph}">WhatsApp</a>`:""}<a class="btn" style="text-decoration:none" href="mailto:SmartpetATENCION1818@gmail.com?subject=Mascota ${esc(p.id)}">Contactar SmartPet</a></div>
+ ${s?`<h3>Último escaneo</h3><div class="m">${fmt(s.t)} · ${s.lat.toFixed(5)}, ${s.lng.toFixed(5)} (±${Math.round(s.acc)} m)</div>${showMap(s)}<div class="row"><a class="btn" style="text-decoration:none" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener">Abrir ruta en Google Maps</a></div><h3>Historial</h3>${p.scans.slice(0,10).map(x=>`<div class="sc">${fmt(x.t)} · ${x.lat.toFixed(4)}, ${x.lng.toFixed(4)} · <a href="${mapLink(x)}" target="_blank" rel="noopener">mapa</a></div>`).join("")}`:`<p class="m">Aún sin escaneos registrados.</p>`}
+ ${found&&found.pid==p.id?`<div class="al" style="background:var(--oks);color:var(--ok)">📍 Tu ubicación está lista. ${showPh&&ph?`<a href="https://wa.me/${ph}?text=${encodeURIComponent("Hola, encontré a "+p.name+" ("+p.id+"). Estoy aquí: "+mapLink(found))}">Avisar al tutor por WhatsApp</a> · `:""}<a href="mailto:SmartpetATENCION1818@gmail.com?subject=${encodeURIComponent("Encontré a "+p.name+" "+p.id)}&body=${encodeURIComponent("Ubicación: "+mapLink(found))}">Enviar por correo</a></div>`:""}
+ <div class="row"><button class="btn" data-a="x">Cerrar</button></div>
+ <div class="ov" id="cons" style="position:absolute;border-radius:16px"><div class="box" style="margin-top:20px"><h3 style="margin-top:0">Aviso de Privacidad y Protección de Datos — SmartPet QR</h3><p>Para ayudar al tutor a saber dónde fue vista o escaneada su mascota por última vez, esta plataforma solicita acceder a tu ubicación aproximada/GPS únicamente para registrar este punto de encuentro. Tus datos personales no se almacenan ni se comparten con terceros.</p><div class="row"><button class="btn ok" data-a="gps" data-id="${p.id}">Aceptar y compartir ubicación del escaneo</button><button class="btn" data-a="nogps">Continuar sin compartir ubicación</button></div></div></div>`);
+}
+function gps(id){
+ const p=pets.find(x=>x.id==id);$("#cons").remove();
+ if(!navigator.geolocation){toast("Tu navegador no permite geolocalización");return}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const sc={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy,t:Date.now()};if(canWrite){p.scans.unshift(sc);save()}else found={...sc,pid:id};render();pub(id);$("#cons")?.remove();toast(canWrite?"Ubicación registrada":"Ubicación lista para enviar al tutor")},
+  e=>toast(e.code==1?"Permiso de ubicación denegado":"No se pudo obtener la ubicación"),
+  {enableHighAccuracy:true,timeout:12000,maximumAge:0});
+}
+function route(){const id=location.hash.slice(1);if(id&&pets.some(p=>p.id==id))pub(id)}
+addEventListener("hashchange",route);
+
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a=="new")edit();else if(a=="edit")edit(id);else if(a=="view")view(id);else if(a=="x")close();
+ else if(a=="save")saveForm(id);
+ else if(a=="del"){if(confirm("¿Eliminar esta ficha?")){pets=pets.filter(p=>p.id!=id);save();render();close()}}
+ else if(a=="copy"){try{await navigator.clipboard.writeText(link(id))}catch{const t=document.createElement("textarea");t.value=link(id);document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}toast("Enlace copiado")}
+ else if(a=="dl"){const c=$("#qr canvas");if(!c)return;const l=document.createElement("a");l.href=c.toDataURL("image/png");l.download="QR-"+id+".png";document.body.appendChild(l);l.click();l.remove();toast("QR listo (si no descarga, mantén presionado el QR)")}
+ else if(a=="sim")location.hash=id;
+ else if(a=="gps")gps(id);else if(a=="nogps")$("#cons").remove();
+ else if(a=="exp"){const l=document.createElement("a");l.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(pets,null,2));l.download="smartpet-respaldo.json";l.click();toast("Respaldo generado")}
+ else if(a=="html"){const d=document.documentElement.cloneNode(true);d.querySelector("#seed").textContent=JSON.stringify(pets).replace(/</g,"\\u003c");["grid","modal","ban"].forEach(i=>d.querySelector("#"+i).innerHTML="");d.querySelector("body").className="ro";d.querySelector("#toast").style.display="none";const l=document.createElement("a");l.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+d.outerHTML],{type:"text/html"}));l.download="index.html";l.click();toast("Sube este index.html a tu hosting")}
+ else if(a=="rst"){if(confirm("¿Restaurar biblioteca inicial? Se perderán los cambios.")){pets=seed();save();render();toast("Biblioteca restaurada")}}
+});
+["q","st","sp"].forEach(i=>$("#"+i).addEventListener("input",render));
+render();route();
+document.body.classList.toggle("ro",!canWrite);
+</script></body></html>
